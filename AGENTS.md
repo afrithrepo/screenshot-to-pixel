@@ -45,3 +45,11 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Bakery architecture
+- Keep the supported TanStack Start file router; each customer-facing page owns its route and metadata because navigation must remain shareable and SSR-safe.
+- Keep bilingual interface copy in src/i18n/translations.ts, products in src/data/products.ts and verified business settings in src/data/settings.ts so content updates remain centralized.
+- BakeryProvider owns language and cart state; read browser storage after mount and persist only after restoration to avoid hydration mismatches and overwritten bags.
+- Keep cart operations and WhatsApp message generation as pure helpers in src/lib/bakery-cart.ts with rule tests; no automatic order confirmation or payment is implied.
+- TreatArtwork is labelled illustrative artwork, not photography; ProductVisual prefers verified product image URLs when supplied.
+- Use original owner-supplied logo asset pointers unchanged; the favicon is a proportion-preserving thumbnail of the English logo.

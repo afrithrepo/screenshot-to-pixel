@@ -16,6 +16,7 @@ import { Route as ModernBakesRouteImport } from './routes/modern-bakes'
 import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TraditionalTreatsRouteImport } from './routes/traditional-treats'
 import { Route as ProductsIdRouteImport } from './routes/products.$id'
@@ -55,6 +56,11 @@ const ShopRoute = ShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/our-story': typeof OurStoryRoute
   '/privacy': typeof PrivacyRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/traditional-treats': typeof TraditionalTreatsRoute
   '/products/$id': typeof ProductsIdRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/our-story': typeof OurStoryRoute
   '/privacy': typeof PrivacyRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/traditional-treats': typeof TraditionalTreatsRoute
   '/products/$id': typeof ProductsIdRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/our-story': typeof OurStoryRoute
   '/privacy': typeof PrivacyRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/traditional-treats': typeof TraditionalTreatsRoute
   '/products/$id': typeof ProductsIdRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/our-story'
     | '/privacy'
     | '/shop'
+    | '/sitemap.xml'
     | '/terms'
     | '/traditional-treats'
     | '/products/$id'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/our-story'
     | '/privacy'
     | '/shop'
+    | '/sitemap.xml'
     | '/terms'
     | '/traditional-treats'
     | '/products/$id'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/our-story'
     | '/privacy'
     | '/shop'
+    | '/sitemap.xml'
     | '/terms'
     | '/traditional-treats'
     | '/products/$id'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   OurStoryRoute: typeof OurStoryRoute
   PrivacyRoute: typeof PrivacyRoute
   ShopRoute: typeof ShopRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   TraditionalTreatsRoute: typeof TraditionalTreatsRoute
   ProductsIdRoute: typeof ProductsIdRoute
@@ -211,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   OurStoryRoute: OurStoryRoute,
   PrivacyRoute: PrivacyRoute,
   ShopRoute: ShopRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   TraditionalTreatsRoute: TraditionalTreatsRoute,
   ProductsIdRoute: ProductsIdRoute,

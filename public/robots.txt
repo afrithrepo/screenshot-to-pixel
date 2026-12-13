@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+# Replace with an absolute URL when the final website domain is configured.
+Sitemap: /sitemap.xml
